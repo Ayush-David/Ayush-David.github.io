@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+  <title>Multi-Frame Satellite Super-Resolution — BAH 2025 — Ayush</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 400;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_400__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 500;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_500__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 600;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_600__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 700;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_700__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-weight: 400;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__MONO_400__) format('woff2');
+    }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --ink-soft: #52525b;
+      --ink-faint: #a1a1aa;
+      --border: rgba(0, 0, 0, 0.12);
+      --border-soft: rgba(0, 0, 0, 0.08);
+      --green-bg: #e8f5ee;
+      --green-fg: #1a7f4e;
+      --blue-bg: #e9f1fc;
+      --blue-fg: #1d5fad;
+      --amber-bg: #fef3c7;
+      --amber-fg: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 32px 48px;
+      background: var(--surface);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ---------- Header ---------- */
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow .sep {
+      margin: 0 7px;
+    }
+
+    h1.title {
+      font-size: clamp(1.5rem, 4vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+      max-width: 94%;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      margin-bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+    }
+
+    .meta-row .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.01em;
+      border: 0.5px solid var(--border-soft);
+    }
+
+    .badge.green {
+      background: var(--green-bg);
+      color: var(--green-fg);
+    }
+
+    .badge.blue {
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+    }
+
+    .badge.amber {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+    }
+
+    .hr {
+      border: none;
+      border-top: 0.5px solid var(--border-soft);
+      margin: 24px 0;
+    }
+
+    /* ---------- Sections ---------- */
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--border-soft);
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    p strong,
+    li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .lede {
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* ---------- Benchmark table ---------- */
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+      text-align: left;
+      padding: 0 12px 8px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    td {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      padding: 10px 12px 10px 0;
+      border-bottom: 0.5px solid var(--border-soft);
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .highlight-row td {
+      background: var(--green-bg);
+    }
+
+    .highlight-row td:first-child {
+      color: var(--green-fg);
+    }
+
+    /* ---------- Two-column arch comparison ---------- */
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .compare-card {
+      border: 0.5px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 11px 13px;
+    }
+
+    .compare-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .compare-card-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      margin-bottom: 8px;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .compare-list li {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.42;
+      padding-left: 11px;
+      position: relative;
+    }
+
+    .compare-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--ink-faint);
+      font-size: 0.75rem;
+    }
+
+    /* ---------- Stat grid ---------- */
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border: 0.5px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .stat-cell {
+      background: var(--surface);
+      padding: 18px 20px;
+      border-right: 0.5px solid var(--border-soft);
+      border-bottom: 0.5px solid var(--border-soft);
+    }
+
+    .stat-cell:nth-child(3n) {
+      border-right: none;
+    }
+
+    .stat-cell:nth-last-child(-n+3) {
+      border-bottom: none;
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-num .unit {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* ---------- BIQA row ---------- */
+
+    .biqa-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .biqa-card {
+      border: 0.5px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 10px 13px;
+    }
+
+    .biqa-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .biqa-card p {
+      font-size: 0.85rem;
+      margin-bottom: 0;
+      line-height: 1.48;
+    }
+
+    /* ---------- Footer ---------- */
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 0.5px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+
+    .refs {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      line-height: 1.65;
+    }
+
+    .refs .ref-item {
+      margin-bottom: 4px;
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 40px 20px 32px;
+      }
+
+      .meta-row {
+        gap: 8px;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-cell {
+        border-right: none !important;
+        border-bottom: 0.5px solid var(--border-soft) !important;
+      }
+
+      .stat-cell:last-child {
+        border-bottom: none !important;
+      }
+
+      .biqa-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+
+    /* ---------- Print ---------- */
+
+    @media print {
+      .page {
+        max-width: none;
+        padding: 18mm 19mm 16mm 19mm;
+        min-height: auto;
+      }
+
+      table,
+      .stat-grid,
+      .compare-grid,
+      .biqa-row,
+      .no-break {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="eyebrow">
+      Bharatiya Antariksh Hackathon 2025
+      <span class="sep">·</span>
+      ISRO &amp; InDEA
+      <span class="sep">·</span>
+      Problem Statement 12
+    </div>
+    <h1 class="title">Multi-Frame Satellite Super-Resolution &amp; Blind Image Quality Assessment</h1>
+
+    <div class="meta-row">
+      <span>Team HumbleOps &mdash; Ayush R David, Cyril Jacob, Basil Shaji</span>
+      <span class="dot"></span>
+      <span>Grand Finale 2025</span>
+      <span class="dot"></span>
+      <span>4th Place Nationally</span>
+    </div>
+
+    <div class="badges">
+      <span class="badge green">Multi-Frame SR</span>
+      <span class="badge green">HighRes-Net</span>
+      <span class="badge blue">SwinIR</span>
+      <span class="badge blue">Optuna HPO</span>
+      <span class="badge green">Blind IQA</span>
+      <span class="badge blue">TIFF Satellite Imagery</span>
+      <span class="badge amber">4th / National</span>
+    </div>
+
+    <hr class="hr" style="margin-top:0;">
+
+    <div class="section">
+      <p class="lede">A dual-track approach to satellite image super-resolution: a HighRes-Net with Optuna-driven
+        hyperparameter search versus a custom SwinIR with a composite perceptual loss. The SwinIR track won, achieving
+        <strong>PSNR 41.45 dB / SSIM 0.97</strong> on the BAH blind evaluation — 4th nationally — while a separate Blind
+        IQA module addressed the perceptual quality gap that standard metrics miss.</p>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">The Problem</div>
+      <p>Two low-resolution satellite captures of the same scene carry complementary sub-pixel information introduced by
+        the satellite's slight orbital shift between frames. Fusing them intelligently can push spatial resolution
+        beyond the sensor's physical hardware limit. The secondary challenge: standard metrics like PSNR and SSIM
+        correlate poorly with human perception of sharpness and detail — a model can score well on both and still
+        produce visually degraded images. The competition required both a super-resolution solution and a <strong>Blind
+          Image Quality Assessment</strong> module that evaluates output quality without a reference image.</p>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Benchmarking &amp; Model Selection</div>
+      <table>
+        <tr>
+          <th>Model</th>
+          <th>PSNR&nbsp;(dB)</th>
+          <th>SSIM</th>
+          <th>Notes</th>
+        </tr>
+        <tr>
+          <td>CrossSensor SISR</td>
+          <td>12.3</td>
+          <td>0.45</td>
+          <td>Generic model, failed on domain mismatch</td>
+        </tr>
+        <tr>
+          <td>TR-MISR</td>
+          <td>32.0</td>
+          <td>0.40</td>
+          <td>Transformer-based, poor SSIM on this data</td>
+        </tr>
+        <tr>
+          <td>MAT-light ×2</td>
+          <td>33.5</td>
+          <td>0.91</td>
+          <td>Lightweight transformer, accuracy limited</td>
+        </tr>
+        <tr>
+          <td>SPOT6 Interpolated SISR</td>
+          <td>35.39</td>
+          <td>0.88</td>
+          <td>Single-image baseline</td>
+        </tr>
+        <tr>
+          <td>ESC-MISR</td>
+          <td>39.0</td>
+          <td>0.84</td>
+          <td>High-performing multi-image model</td>
+        </tr>
+        <tr>
+          <td>HighRes-Net (original)</td>
+          <td>41.5</td>
+          <td>0.96</td>
+          <td>State-of-the-art baseline for MFSR</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>Enhanced Dual SwinIR ✦</td>
+          <td>41.45</td>
+          <td>0.97</td>
+          <td>Our submission — matched SOTA, higher SSIM</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Dual-Track Architecture</div>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-card-title">Track 1 — Optuna HighRes-Net</div>
+          <div class="compare-card-sub">PSNR 40.5 dB &middot; SSIM 0.96 &middot; 84 epochs</div>
+          <ul class="compare-list">
+            <li>HRNet + ShiftNet (CNN): encoder-decoder with recursive fusion and sub-pixel registration</li>
+            <li>50 Optuna trials via TPE sampler; tuned LR, batch size, optimizer, scheduler, grad clip, weight decay
+            </li>
+            <li>AdamW + ReduceLROnPlateau; patch-based training at 128 px</li>
+            <li>2× upsampling (256→512); PSNR 30–75 dB range across 541 test images</li>
+          </ul>
+        </div>
+        <div class="compare-card">
+          <div class="compare-card-title">Track 2 — Enhanced Dual SwinIR ✦</div>
+          <div class="compare-card-sub">PSNR 41.45 dB &middot; SSIM 0.97 &middot; 33 epochs</div>
+          <ul class="compare-list">
+            <li>SwinIR transformer backbone; 120K params, 6.8 ms inference</li>
+            <li>Composite loss: MSE + SSIM + edge gradient + perceptual terms</li>
+            <li>Dual learning rates: 2× higher LR on decoder head than backbone</li>
+            <li>Full-image training (not patch-based); fixed LR 2×10<sup>-4</sup></li>
+          </ul>
+        </div>
+      </div>
+      <p>The SwinIR track reached near-identical PSNR to the vanilla HighRes-Net baseline in one-third the epochs, and
+        its composite loss directly improved SSIM by 0.01 — the metric that ultimately differentiated submissions at
+        this performance tier.</p>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Results</div>
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="stat-num">41.45<span class="unit">&nbsp;dB</span></div>
+          <div class="stat-label">PSNR on blind evaluation — matched SOTA HighRes-Net at 41.5 dB</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">0.97<span class="unit">&nbsp;SSIM</span></div>
+          <div class="stat-label">SSIM outperformed HighRes-Net baseline (0.96) via composite perceptual loss</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">4th<span class="unit">&nbsp;/&nbsp;national</span></div>
+          <div class="stat-label">Final rank among all competing teams at BAH 2025 Grand Finale</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Blind Image Quality Assessment</div>
+      <div class="biqa-row">
+        <div class="biqa-card">
+          <div class="biqa-card-title">Dataset &amp; Architecture</div>
+          <p>17,344 image pairs across 1,084 satellite scenes (1 HR reference + 16 SR variants each). Systematic
+            distortions: Gaussian blur, motion blur, misalignment, jitter, and noise at three severity levels. A ViT +
+            ResNet-50 hybrid architecture trained as a dual-mode regressor — operates with or without a reference image.
+          </p>
+        </div>
+        <div class="biqa-card">
+          <div class="biqa-card-title">No-Reference Metrics (NIQE &amp; BRISQUE)</div>
+          <p>NIQE (Natural Image Quality Evaluator) measures deviation from statistical regularities of natural scenes —
+            lower is better. BRISQUE scores image naturalness from spatial domain statistics without any reference. Both
+            confirmed that the SwinIR track produced structurally sharper outputs than interpolation-based baselines,
+            validating that SSIM gains reflected real perceptual improvement.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Key Takeaways</div>
+      <p>Matching SOTA PSNR took 84 epochs on the CNN track but only 33 on the transformer track — the architectural
+        prior of Swin attention on image patches transferred better to satellite textures. The composite loss (adding
+        edge and gradient terms to MSE) was the single highest-leverage change: it prevented the smoothing artifact
+        that's SSIM's main failure mode on super-resolved imagery. The BIQA component revealed that pure PSNR
+        optimization can produce high-scoring but visually soft outputs — a finding that shaped the final evaluation
+        strategy for the blind test.</p>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">What I'd Do Differently</div>
+      <p>The Optuna track converged slower partly because the search space included the optimizer type — SGD trials
+        wasted budget. Narrowing to AdamW from the start would have freed more trials for architecture search. On the
+        SwinIR side, the edge-gradient loss weight was hand-tuned; a second-order Optuna run targeting just those loss
+        weights would likely push SSIM above 0.97 without additional training time.</p>
+    </div>
+
+    <div class="refs no-break">
+      <div class="ref-item">Deudon, M. et al. (2020). HighRes-net: Recursive Fusion for Multi-Frame Super Resolution of
+        Satellite Imagery. <em>ICLR 2020</em>.</div>
+      <div class="ref-item">Liang, J. et al. (2021). SwinIR: Image Restoration Using Swin Transformer. <em>ICCV 2021
+          Workshops</em>.</div>
+      <div class="ref-item">Akiba, T. et al. (2019). Optuna: A Next-generation Hyperparameter Optimization Framework.
+        <em>KDD 2019</em>.</div>
+    </div>
+
+    <div class="footer">
+      <span>Ayush R David &middot; HumbleOps &middot; BAH 2025</span>
+      <span>ayush-david.github.io</span>
+    </div>
+
+  </div>
+</body>
+
+</html>
