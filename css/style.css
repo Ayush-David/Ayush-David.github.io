@@ -58,6 +58,7 @@ body {
 }
 
 img { display: block; max-width: 100%; }
+main { padding-top: 56px; }
 
 a { color: var(--color-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -71,7 +72,7 @@ a:focus, button:focus { outline: 2px solid var(--color-accent); outline-offset: 
 .nav-shell { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { color: var(--color-text-primary); font-weight: 700; letter-spacing: 0.01em; }
 .nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
-.hamburger { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); cursor: pointer; background: transparent; transition: background var(--transition-fast); }
+.hamburger { display: none; flex-direction: column; width: 42px; height: 42px; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); cursor: pointer; background: transparent; transition: background var(--transition-fast); }
 .hamburger:hover { background: var(--color-surface-muted); }
 .hamburger span { display: block; width: 18px; height: 2px; background: var(--color-text-primary); transition: transform var(--transition-fast); }
 .site-nav { display: flex; align-items: center; gap: 1.1rem; }
@@ -151,7 +152,7 @@ h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 600; }
 .badge-row span, .tag-row span, .repo-meta span { display: inline-flex; align-items: center; min-height: 30px; padding: 0.35rem 0.65rem; border-radius: var(--radius-pill); background: transparent; border: 0.5px solid var(--color-border-strong); color: var(--color-text-body); font: 500 0.82rem/1.2 var(--font-mono); }
 
 /* Badge variants per DESIGN-SPEC */
-.badge { border-radius: var(--radius-pill); padding: 0.35rem 0.65rem; font: 500 0.82rem/1.2 var(--font-mono); }
+.badge { display: inline-flex; align-items: center; white-space: nowrap; border-radius: var(--radius-pill); padding: 0.35rem 0.65rem; font: 500 0.82rem/1.2 var(--font-mono); }
 .badge-green { background: var(--color-badge-green-bg); border: 0.5px solid var(--color-badge-green-border); color: var(--color-badge-green-text); }
 .badge-blue { background: var(--color-badge-blue-bg); border: 0.5px solid var(--color-badge-blue-border); color: var(--color-badge-blue-text); }
 
