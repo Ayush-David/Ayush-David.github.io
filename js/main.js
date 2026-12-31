@@ -18,6 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initProfessionalAnimations();
     initParallaxScroll();
     initBackToTop();
+    initQuickJump();
+    initBibtexCopy();
+    initProjectFilters();
   } catch (e) {
     // non-fatal
     console.warn('UI init error', e);
@@ -113,6 +116,28 @@ function initBackToTop() {
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
+    });
+  });
+}
+
+function initProjectFilters() {
+  const buttons = [...document.querySelectorAll('.filter-btn[data-filter]')];
+  const cards = [...document.querySelectorAll('.project-card[data-category]')];
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      buttons.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      cards.forEach(card => {
+        const cats = (card.dataset.category || '').split(/\s+/);
+        const show = filter === 'all' || cats.includes(filter);
+        card.classList.toggle('is-hidden', !show);
+      });
     });
   });
 }
@@ -217,3 +242,125 @@ animationStyles.textContent = `
 `;
 
 document.head.appendChild(animationStyles);
+
+
+// BibTeX one-click copy
+function initBibtexCopy() {
+  document.querySelectorAll('.bibtex-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (!target || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent);
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      } catch (_) {}
+    });
+  });
+}
+
+// Ctrl+K / Cmd+K Quick-Jump Palette
+function initQuickJump() {
+  const dialog = document.getElementById('quick-jump');
+  const input = document.getElementById('quick-jump-input');
+  const results = document.getElementById('quick-jump-results');
+  const openBtn = document.getElementById('open-quick-jump');
+  const closeBtn = document.getElementById('quick-jump-close');
+  if (!dialog || !input || !results) return;
+
+  const items = [];
+  document.querySelectorAll('main section[id]').forEach(sec => {
+    const h2 = sec.querySelector('h2');
+    if (h2) items.push({ title: h2.textContent.trim(), cat: 'Section', href: `#${sec.id}` });
+  });
+  document.querySelectorAll('.project-card h3').forEach(h3 => {
+    items.push({ title: h3.textContent.trim(), cat: 'Project', href: '#selected-work' });
+  });
+  document.querySelectorAll('#publications .report-title').forEach(el => {
+    items.push({ title: el.textContent.trim(), cat: 'Publication', href: '#publications' });
+  });
+  document.querySelectorAll('#technical-reports .report-title').forEach(el => {
+    items.push({ title: el.textContent.trim(), cat: 'Report', href: '#technical-reports' });
+  });
+  document.querySelectorAll('.repo-card h3 a').forEach(a => {
+    items.push({ title: a.textContent.trim(), cat: 'Repo', href: a.href, external: true });
+  });
+
+  let selectedIndex = 0;
+
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    const filtered = q ? items.filter(i => i.title.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q)) : items;
+    selectedIndex = 0;
+    results.innerHTML = '';
+    if (!filtered.length) {
+      const li = document.createElement('li');
+      li.style.padding = '0.75rem';
+      li.style.color = 'var(--color-text-muted)';
+      li.textContent = 'No matching items';
+      results.appendChild(li);
+      return;
+    }
+    filtered.slice(0, 12).forEach((item, idx) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = item.href;
+      if (item.external) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      if (idx === 0) a.classList.add('is-selected');
+      const spanTitle = document.createElement('span');
+      spanTitle.textContent = item.title;
+      const spanCat = document.createElement('span');
+      spanCat.className = 'quick-jump-cat';
+      spanCat.textContent = item.cat;
+      a.append(spanTitle, spanCat);
+      a.addEventListener('click', () => dialog.close());
+      li.appendChild(a);
+      results.appendChild(li);
+    });
+  }
+
+  function openPalette() {
+    input.value = '';
+    render('');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    input.focus();
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openPalette);
+  if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  input.addEventListener('input', () => render(input.value));
+
+  input.addEventListener('keydown', e => {
+    const links = [...results.querySelectorAll('a')];
+    if (!links.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      links[selectedIndex]?.classList.remove('is-selected');
+      selectedIndex = (selectedIndex + 1) % links.length;
+      links[selectedIndex]?.classList.add('is-selected');
+      links[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      links[selectedIndex]?.classList.remove('is-selected');
+      selectedIndex = (selectedIndex - 1 + links.length) % links.length;
+      links[selectedIndex]?.classList.add('is-selected');
+      links[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      links[selectedIndex]?.click();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (dialog.open) dialog.close();
+      else openPalette();
+    }
+  });
+}

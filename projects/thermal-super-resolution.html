@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayush R David | Physics-Constrained Thermal Super-Resolution</title>
+  <meta name="description" content="IEEE ICECA 2026 published research: Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery using per-pixel gated optical-thermal fusion and curriculum Planck-consistency radiance loss.">
+  <meta name="author" content="Ayush R David">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ayush-david.github.io/projects/thermal-super-resolution.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ayush R David">
+  <meta property="og:title" content="Ayush R David | Physics-Constrained Thermal Super-Resolution">
+  <meta property="og:description" content="IEEE ICECA 2026 paper on physics-guided residual super-resolution for thermal infrared satellite imagery.">
+  <meta property="og:url" content="https://ayush-david.github.io/projects/thermal-super-resolution.html">
+  <meta property="og:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ayush R David | Physics-Constrained Thermal Super-Resolution">
+  <meta name="twitter:description" content="0.9203 SSIM, 32.14 dB PSNR, 0.63 K RMSE, −82% texture artefacts — IEEE ICECA 2026.">
+  <meta name="twitter:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery",
+    "url": "https://ayush-david.github.io/projects/thermal-super-resolution.html",
+    "author": { "@id": "https://ayush-david.github.io/#person" },
+    "sameAs": "https://ieeexplore.ieee.org/document/11790201",
+    "description": "Per-pixel gated optical-thermal fusion in a residual ResUNet with curriculum Planck-consistency radiance loss, published at IEEE ICECA 2026.",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ayush-david.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://ayush-david.github.io/projects/" },
+        { "@type": "ListItem", "position": 3, "name": "Thermal Super-Resolution", "item": "https://ayush-david.github.io/projects/thermal-super-resolution.html" }
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body data-section="scientific-ml">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../index.html">Ayush R David</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+      <label class="hamburger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#research-vision">Research</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Writing</a>
+        <a href="../documents/resume.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-header">
+      <div class="section-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span><a href="index.html">Projects</a><span>/</span><span>Thermal Super-Resolution</span>
+        </nav>
+        <p class="section-eyebrow">Scientific ML · IEEE ICECA 2026 · SIH 2025 Finalist</p>
+        <h1>Physics-Guided Thermal Super-Resolution</h1>
+        <p class="case-lead">Per-pixel gated optical-thermal fusion in a residual ResUNet with a curriculum-weighted Planck-consistency radiance loss — published in IEEE Xplore (ICECA 2026, DOI: 10.1109/ICECA70594.2026.11790201).</p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="case-meta-label">Venue</span><span class="case-meta-value">IEEE ICECA 2026</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">SSIM / PSNR</span><span class="case-meta-value">0.9203 / 32.14 dB</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Temp RMSE</span><span class="case-meta-value">0.63 ± 0.31 K</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Status</span><span class="case-meta-value">Published</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="section-inner">
+        <article class="case-section">
+          <h2>Problem &amp; Failure Analysis of Direct Concatenation</h2>
+          <p>Paired low- and high-resolution thermal observations are not available at scale for satellite thermal super-resolution. In early experiments, direct optical-thermal concatenation sharpened rooftop and water edges while introducing unsupported thermal boundaries. To suppress these hallucinations, we designed a per-pixel gated optical-thermal fusion module inside a residual ResUNet, trained on MTF-blurred, noisy 2× downsampled SSL4EO-L patches with a curriculum-weighted Planck-consistency radiance loss.</p>
+          <figure class="case-figure">
+            <picture>
+              <source srcset="../images/projects/thermal-sr.webp" type="image/webp">
+              <img src="../images/projects/thermal-sr.png" alt="Thermal infrared super-resolution output comparison" width="560" height="320" loading="eager">
+            </picture>
+            <figcaption>Physics-guided residual ResUNet evaluation across 3,750 held-out SSL4EO-L patches.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case-section">
+          <h2>Results &amp; Limitations</h2>
+          <ul>
+            <li><strong>In-Domain (3,750 held-out patches):</strong> SSIM = 0.9203 ± 0.0412, PSNR = 32.14 ± 5.18 dB, temperature RMSE = 0.63 ± 0.31 K, 94% Planck-consistency compliance, and 82% lower texture-artefact rate than tested pan-sharpening baselines.</li>
+            <li><strong>Cross-Sensor Generalization (Zero-Shot):</strong> Retains 85.7% of in-domain SSIM on Landsat Collection 1 and 77.4% on ASTER without retraining.</li>
+            <li><strong>Limitation:</strong> Metrics measure reconstruction of resampled, synthetically degraded targets; they do not establish recovery of independently observed 30 m thermal detail.</li>
+          </ul>
+          <div class="link-row">
+            <a href="https://ieeexplore.ieee.org/document/11790201" target="_blank" rel="noopener">IEEE Xplore ↗</a>
+            <a href="../documents/reports/thermal-sr.html" target="_blank" rel="noopener">Full Technical Report ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Ayush R David · Research Engineer · Robotics, Embodied AI &amp; Intelligent Systems</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">All Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="mailto:ayushr@karunya.edu.in">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

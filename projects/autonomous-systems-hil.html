@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayush R David | Autonomous Systems and HIL Testing</title>
+  <meta name="description" content="Hardware-in-the-Loop (HIL) autonomous vehicle control testbench integrating CARLA simulator, Autoware in C++, ROS 2, CAN messages, and MQTT telemetry.">
+  <meta name="author" content="Ayush R David">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ayush-david.github.io/projects/autonomous-systems-hil.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ayush R David">
+  <meta property="og:title" content="Ayush R David | Autonomous Systems and HIL Testing">
+  <meta property="og:description" content="Closed-loop CARLA + Autoware Hardware-in-the-Loop (HIL) simulation testbench in C++ and ROS 2.">
+  <meta property="og:url" content="https://ayush-david.github.io/projects/autonomous-systems-hil.html">
+  <meta property="og:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ayush R David | Autonomous Systems and HIL Testing">
+  <meta name="twitter:description" content="CARLA + Autoware closed-loop HIL simulation in C++ and ROS 2.">
+  <meta name="twitter:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Autonomous Systems and HIL Testbench",
+    "url": "https://ayush-david.github.io/projects/autonomous-systems-hil.html",
+    "author": { "@id": "https://ayush-david.github.io/#person" },
+    "description": "Hardware-in-the-Loop (HIL) autonomous vehicle control testbench pairing CARLA vehicle physics with Autoware in C++ via ROS 2, CAN, and MQTT.",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ayush-david.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://ayush-david.github.io/projects/" },
+        { "@type": "ListItem", "position": 3, "name": "Autonomous Systems & HIL", "item": "https://ayush-david.github.io/projects/autonomous-systems-hil.html" }
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body data-section="autonomous">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../index.html">Ayush R David</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+      <label class="hamburger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#research-vision">Research</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Writing</a>
+        <a href="../documents/resume.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-header">
+      <div class="section-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span><a href="index.html">Projects</a><span>/</span><span>Autonomous Systems &amp; HIL</span>
+        </nav>
+        <p class="section-eyebrow">Autonomous Systems · HIL Simulation · C++ / ROS 2</p>
+        <h1>Autonomous Systems &amp; HIL Testbench</h1>
+        <p class="case-lead">A Hardware-in-the-Loop (HIL) vehicle control simulation bench pairing CARLA physics with Autoware in C++ to validate closed-loop perception-to-control behavior, CAN messaging, and MQTT telemetry under realistic timing constraints.</p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="case-meta-label">Simulator</span><span class="case-meta-value">CARLA</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Autonomy Stack</span><span class="case-meta-value">Autoware · ROS 2</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Protocols</span><span class="case-meta-value">C++ · CAN · MQTT</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Status</span><span class="case-meta-value">Baseline Implemented</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="section-inner">
+        <article class="case-section">
+          <h2>Overview &amp; System Architecture</h2>
+          <p>Validating autonomous control stacks solely with open-loop dataset playback misses closed-loop timing drift, actuation latency, and state-estimation feedback errors. This testbench closes the loop between CARLA's vehicle physics and Autoware's C++ planning and control pipeline.</p>
+          <figure class="case-figure">
+            <img src="../images/projects/hil-av.svg" alt="CARLA and Autoware closed-loop HIL simulation architecture" width="560" height="320" loading="eager">
+            <figcaption>Closed-loop HIL architecture: CARLA sensor/physics streams → ROS 2 bridge → Autoware C++ control loop.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case-section">
+          <h2>Technical Implementation &amp; Scope</h2>
+          <ul>
+            <li><strong>Closed-Loop Simulation:</strong> Bridged CARLA RGB, LiDAR, and IMU streams to Autoware via ROS 2 for state estimation, TF synchronization, and trajectory control.</li>
+            <li><strong>Vehicle Bus &amp; Telemetry:</strong> Integrated CAN message interfaces and MQTT telemetry for hardware-in-the-loop signal validation.</li>
+            <li><strong>Scope Note:</strong> Evaluated in closed-loop simulation and HIL messaging benches; not claimed as full-scale on-road vehicle validation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Ayush R David · Research Engineer · Robotics, Embodied AI &amp; Intelligent Systems</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">All Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="mailto:ayushr@karunya.edu.in">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

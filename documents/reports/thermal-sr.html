@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+  <title>Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery — IEEE ICECA 2026 — Ayush</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 400;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_400__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 500;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_500__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 600;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_600__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 700;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__INTER_700__) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-weight: 400;
+      font-style: normal;
+      src: url(data:font/woff2;base64,__MONO_400__) format('woff2');
+    }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --ink-soft: #52525b;
+      --ink-faint: #a1a1aa;
+      --border: rgba(0, 0, 0, 0.12);
+      --border-soft: rgba(0, 0, 0, 0.08);
+      --green-bg: #e8f5ee;
+      --green-fg: #1a7f4e;
+      --blue-bg: #e9f1fc;
+      --blue-fg: #1d5fad;
+      --amber-bg: #fef3c7;
+      --amber-fg: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--blue-fg);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 32px 48px;
+      background: var(--surface);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ---------- Header ---------- */
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow .sep {
+      margin: 0 7px;
+    }
+
+    h1.title {
+      font-size: clamp(1.5rem, 4vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+      max-width: 94%;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      margin-bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+    }
+
+    .meta-row .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.01em;
+      border: 0.5px solid var(--border-soft);
+    }
+
+    .badge.green {
+      background: var(--green-bg);
+      color: var(--green-fg);
+    }
+
+    .badge.blue {
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+    }
+
+    .badge.amber {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+    }
+
+    .hr {
+      border: none;
+      border-top: 0.5px solid var(--border-soft);
+      margin: 24px 0;
+    }
+
+    /* ---------- Sections ---------- */
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--border-soft);
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    p strong,
+    li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .lede {
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* ---------- Two-column comparison ---------- */
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .compare-card {
+      border: 0.5px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 11px 13px;
+    }
+
+    .compare-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .compare-card-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      margin-bottom: 8px;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .compare-list li {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.42;
+      padding-left: 11px;
+      position: relative;
+    }
+
+    .compare-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--ink-faint);
+      font-size: 0.75rem;
+    }
+
+    /* ---------- Stat grid ---------- */
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border: 0.5px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .stat-cell {
+      background: var(--surface);
+      padding: 18px 20px;
+      border-right: 0.5px solid var(--border-soft);
+      border-bottom: 0.5px solid var(--border-soft);
+    }
+
+    .stat-cell:nth-child(3n) {
+      border-right: none;
+    }
+
+    .stat-cell:nth-last-child(-n+3) {
+      border-bottom: none;
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-num .unit {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* ---------- Callout ---------- */
+
+    .callout {
+      border: 0.5px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 12px 14px;
+      background: var(--bg);
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* ---------- Footer ---------- */
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 0.5px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+
+    .refs {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      line-height: 1.65;
+    }
+
+    .refs .ref-item {
+      margin-bottom: 4px;
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 40px 20px 32px;
+      }
+
+      .meta-row {
+        gap: 8px;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-cell {
+        border-right: none !important;
+        border-bottom: 0.5px solid var(--border-soft) !important;
+      }
+
+      .stat-cell:last-child {
+        border-bottom: none !important;
+      }
+
+      .footer {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    /* ---------- Print ---------- */
+
+    @media print {
+      .page {
+        max-width: none;
+        padding: 18mm 19mm 16mm 19mm;
+        min-height: auto;
+      }
+
+      .stat-grid,
+      .compare-grid,
+      .no-break {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="eyebrow">
+      IEEE ICECA 2026
+      <span class="sep">·</span>
+      SIH 2025 (ISRO Track)
+      <span class="sep">·</span>
+      DOI: 10.1109/ICECA70594.2026.11790201
+    </div>
+    <h1 class="title">Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery</h1>
+
+    <div class="meta-row">
+      <span>Ayush David, Cyril Jacob, Oshin Jacob, S.E. Vinodh Ewards</span>
+      <span class="dot"></span>
+      <span>26–28 Oct 2026 · Coimbatore, India</span>
+      <span class="dot"></span>
+      <span><a href="https://ieeexplore.ieee.org/document/11790201" target="_blank" rel="noopener">IEEE Xplore ↗</a></span>
+    </div>
+
+    <div class="badges">
+      <span class="badge green">2× Thermal SR</span>
+      <span class="badge green">Gated Optical-Thermal Fusion</span>
+      <span class="badge blue">Residual ResUNet</span>
+      <span class="badge blue">Curriculum Radiance Loss</span>
+      <span class="badge green">Planck-Consistency</span>
+      <span class="badge blue">IEEE ICECA 2026</span>
+      <span class="badge amber">SIH 2025 National Finalist</span>
+    </div>
+
+    <hr class="hr" style="margin-top:0;">
+
+    <div class="section">
+      <p class="lede">Per-pixel gated optical-thermal fusion in a residual ResUNet trained with a curriculum-weighted
+        Planck-consistency radiance loss on synthetically degraded SSL4EO-L thermal patches. Achieves <strong>SSIM =
+          0.9203 ± 0.0412</strong>, <strong>PSNR = 32.14 ± 5.18 dB</strong>, and <strong>temperature RMSE = 0.63 ±
+          0.31 K</strong> across 3,750 held-out patches, while cutting texture-artefact rate by <strong>82%</strong>
+        relative to tested pan-sharpening baselines.</p>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">The Problem</div>
+      <p>Paired low- and high-resolution thermal observations are not available at the scale needed to train a satellite
+        thermal super-resolution model. Optical guidance is useful for recovering spatial structure, but direct
+        concatenation produced an unexpected failure in early experiments: rooftop and water textures became sharper
+        while also appearing as <strong>unsupported thermal boundaries</strong> (hallucinated temperature edges).</p>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Architecture &amp; Training Protocol</div>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-card-title">Gated Residual ResUNet</div>
+          <div class="compare-card-sub">Per-pixel optical-thermal gating</div>
+          <ul class="compare-list">
+            <li>Per-pixel gated fusion controls where optical edges inform thermal residuals</li>
+            <li>Suppresses unsupported optical texture transfer across rooftops and water</li>
+            <li>Curriculum-weighted radiance loss penalizes departures from the Planck-consistency criterion</li>
+          </ul>
+        </div>
+        <div class="compare-card">
+          <div class="compare-card-title">Synthetic Degradation Pairs</div>
+          <div class="compare-card-sub">SSL4EO-L · 3,750 held-out patches</div>
+          <ul class="compare-list">
+            <li>Training pairs formed via Modulation Transfer Function (MTF) blur</li>
+            <li>Sensor noise injection and 2× spatial downsampling on SSL4EO-L thermal patches</li>
+            <li>Zero-shot cross-sensor evaluation on Landsat Collection 1 and ASTER</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Evaluation Results</div>
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="stat-num">0.9203<span class="unit">&nbsp;SSIM</span></div>
+          <div class="stat-label">± 0.0412 across 3,750 held-out SSL4EO-L patches</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">32.14<span class="unit">&nbsp;dB</span></div>
+          <div class="stat-label">± 5.18 dB PSNR under synthetic MTF + noise degradation</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">0.63<span class="unit">&nbsp;K</span></div>
+          <div class="stat-label">± 0.31 K brightness temperature RMSE</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">94<span class="unit">%</span></div>
+          <div class="stat-label">Outputs meeting the selected Planck-consistency criterion</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">−82<span class="unit">%</span></div>
+          <div class="stat-label">Measured texture-artefact rate vs. tested pan-sharpening baselines</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">85.7<span class="unit">% / </span>77.4<span class="unit">%</span></div>
+          <div class="stat-label">In-domain SSIM retained on Landsat Collection 1 / ASTER without retraining</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Scope &amp; Limitations</div>
+      <div class="callout">
+        <strong>Evaluation Scope:</strong> These values measure reconstruction of resampled, synthetically degraded
+        targets under the MTF-blur and sensor-noise protocol; they do not establish recovery of independently observed
+        30 m thermal detail.
+      </div>
+    </div>
+
+    <div class="section no-break">
+      <div class="section-label">Publication Details</div>
+      <div class="refs">
+        <div class="ref-item"><strong>Title:</strong> Physics-Guided Residual Super-Resolution for Thermal Infrared
+          Satellite Imagery</div>
+        <div class="ref-item"><strong>Authors:</strong> Ayush David, Cyril Jacob, Oshin Jacob, S.E. Vinodh Ewards</div>
+        <div class="ref-item"><strong>Conference:</strong> 2026 10th International Conference on Electronics,
+          Communication and Aerospace Technology (ICECA), Coimbatore, India, 26–28 October 2026</div>
+        <div class="ref-item"><strong>Publisher:</strong> IEEE (Added to IEEE Xplore: 23 November 2026)</div>
+        <div class="ref-item"><strong>DOI:</strong> <a href="https://ieeexplore.ieee.org/document/11790201"
+            target="_blank" rel="noopener">10.1109/ICECA70594.2026.11790201 ↗</a></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Ayush R David &middot; IEEE ICECA 2026 &middot; SIH 2025</span>
+      <span>ayush-david.github.io</span>
+    </div>
+
+  </div>
+</body>
+
+</html>

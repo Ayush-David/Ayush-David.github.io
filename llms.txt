@@ -3,18 +3,32 @@
 
 ## About
 
-Ayush R David is a Computer Vision and Autonomous Systems researcher and
-final-year B.Tech AI student at Karunya Institute of Technology and Sciences,
-Coimbatore. Research Intern at ARTPARK @ IISc, Bengaluru (January 2026 – present).
+Ayush R David is a Research Engineer working across Robotics, Embodied AI, and
+Intelligent Systems, and a final-year B.Tech AI student at Karunya Institute of
+Technology and Sciences, Coimbatore. Former Research Intern at ARTPARK @ IISc,
+Bengaluru (January 2026 – April 2026), with experience spanning 3D perception,
+ROS 2, real-time edge inference (CUDA, DeepStream, Jetson AGX Thor / Orin Nano,
+ZED2i), industrial AI (YOLO + VLMs + vLLM), CARLA + Autoware HIL simulation,
+and physics-guided scientific ML.
 
 ## Selected Work
 
+- Physical AI & Embodied Perception Platform (Active Experimental Platform):
+  SO-ARM101 manipulation hardware with ZED2i, RealSense, 2D LiDAR, and ROS 2
+  calibration on NVIDIA Jetson.
+- Industry 5.0 Manufacturing Intelligence (ARTPARK @ IISc): Kafka + FastAPI
+  streaming, YOLO + VLM multi-model inference, time-series & vector DB,
+  on-premise vLLM + RAG Copilot.
+- Real-Time Edge Vision & Multi-Stream Analytics: 5+ deployed CV systems on
+  Jetson AGX Thor / Orin Nano & ZED2i, including occupancy analytics across 10+
+  live CCTV feeds.
+- HIL Autonomous Vehicle Testbench: Hardware-in-the-Loop vehicle control
+  simulation bench using CARLA and Autoware in C++.
+- Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery
+  (IEEE ICECA 2026, DOI: 10.1109/ICECA70594.2026.11790201; SIH 2025 National Finalist,
+  ISRO Track): 0.9203 SSIM, 32.14 dB PSNR, 0.63 K RMSE.
 - Dual Image Super-Resolution for Satellite Imagery (ISRO BAH 2025, 4th nationally):
   41.45 dB PSNR, 0.97 SSIM on official ISRO test set.
-- Physics-Constrained Thermal Super-Resolution (SIH 2025, National Finalist,
-  ISRO Track): self-supervised SR without HR ground truth.
-- Real-Time Video Intelligence Platform (ARTPARK @ IISc): Kafka streaming,
-  multi-model inference, air-gapped LLM copilot, 10+ live feeds.
 
 ## Contact
 

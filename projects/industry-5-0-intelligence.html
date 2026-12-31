@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayush R David | Industry 5.0 Manufacturing Intelligence</title>
+  <meta name="description" content="Case study on the Industry 5.0 manufacturing intelligence platform built at ARTPARK @ IISc combining RTSP video analytics (YOLO + VLMs), Kafka/FastAPI microservices, SPI/Reflow telemetry, and an on-premise vLLM + RAG Copilot.">
+  <meta name="author" content="Ayush R David">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ayush-david.github.io/projects/industry-5-0-intelligence.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ayush R David">
+  <meta property="og:title" content="Ayush R David | Industry 5.0 Manufacturing Intelligence">
+  <meta property="og:description" content="Multimodal manufacturing intelligence and video analytics platform engineered at ARTPARK @ IISc.">
+  <meta property="og:url" content="https://ayush-david.github.io/projects/industry-5-0-intelligence.html">
+  <meta property="og:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ayush R David | Industry 5.0 Manufacturing Intelligence">
+  <meta name="twitter:description" content="Live RTSP video analytics, Kafka/FastAPI microservices, and on-premise vLLM + RAG Copilot at ARTPARK @ IISc.">
+  <meta name="twitter:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Industry 5.0 Manufacturing Intelligence Platform",
+    "url": "https://ayush-david.github.io/projects/industry-5-0-intelligence.html",
+    "author": { "@id": "https://ayush-david.github.io/#person" },
+    "description": "Multimodal Industry 5.0 operational intelligence platform fusing live RTSP video analytics and manufacturing telemetry into a local vLLM + RAG AI Copilot, developed at ARTPARK @ IISc.",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ayush-david.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://ayush-david.github.io/projects/" },
+        { "@type": "ListItem", "position": 3, "name": "Industry 5.0 Intelligence", "item": "https://ayush-david.github.io/projects/industry-5-0-intelligence.html" }
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body data-section="industrial">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../index.html">Ayush R David</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+      <label class="hamburger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#research-vision">Research</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Writing</a>
+        <a href="../documents/resume.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-header">
+      <div class="section-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span><a href="index.html">Projects</a><span>/</span><span>Industry 5.0 Intelligence</span>
+        </nav>
+        <p class="section-eyebrow">Industrial AI · Distributed Inference · ARTPARK @ IISc</p>
+        <h1>Industry 5.0 Manufacturing Intelligence</h1>
+        <p class="case-lead">A multimodal operational intelligence platform developed during my Research Internship at ARTPARK @ IISc (Jan–Apr 2026), unifying live RTSP shop-floor video analytics and SMT manufacturing telemetry with an on-premise vLLM + RAG Copilot.</p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="case-meta-label">Affiliation</span><span class="case-meta-value">ARTPARK @ IISc</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Role</span><span class="case-meta-value">Research Intern</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Stack</span><span class="case-meta-value">Kafka · FastAPI · vLLM</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Status</span><span class="case-meta-value">Completed (Proprietary)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="section-inner">
+        <article class="case-section">
+          <h2>Problem Statement &amp; Context</h2>
+          <p>Modern manufacturing lines generate high-frequency machine telemetry (such as Solder Paste Inspection [SPI] and Reflow soldering profiles) alongside continuous shop-floor video feeds, yet these streams are typically siloed. Operators lack a unified, low-latency layer to correlate visual events with process anomalies and query root causes in natural language without sending sensitive factory data to external cloud APIs.</p>
+          <figure class="case-figure">
+            <picture>
+              <source srcset="../images/projects/video-intel.webp" type="image/webp">
+              <img src="../images/projects/video-intel.png" alt="Industry 5.0 multimodal video analytics and telemetry architecture" width="560" height="320" loading="eager">
+            </picture>
+            <figcaption>Multimodal ingestion, inference, and operator copilot architecture (source code proprietary to ARTPARK @ IISc).</figcaption>
+          </figure>
+        </article>
+
+        <article class="case-section">
+          <h2>My Contribution &amp; System Architecture</h2>
+          <ul>
+            <li><strong>RTSP &amp; Multi-Model Inference:</strong> Built live RTSP video ingestion and multi-model perception services combining YOLO object detection and Vision-Language Models (VLMs) via ONNX runtime.</li>
+            <li><strong>Distributed Microservices:</strong> Engineered event-driven pipelines using Apache Kafka, FastAPI, and Docker to stream both visual detections and SPI/Reflow telemetry.</li>
+            <li><strong>Storage &amp; On-Premise AI Copilot:</strong> Integrated time-series and vector database backends powering an on-premise vLLM + RAG Copilot for operator natural-language queries and root-cause diagnostics.</li>
+          </ul>
+        </article>
+
+        <article class="case-section">
+          <h2>Documentation &amp; Code Availability</h2>
+          <p>Because this platform was engineered for industrial deployment at ARTPARK @ IISc, the source code is proprietary. The architectural design, service boundaries, and evaluation methodology are documented in the standalone technical report.</p>
+          <div class="link-row">
+            <a href="../documents/reports/video-intelligence.html" target="_blank" rel="noopener">Read Full Technical Report ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Ayush R David · Research Engineer · Robotics, Embodied AI &amp; Intelligent Systems</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">All Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="mailto:ayushr@karunya.edu.in">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

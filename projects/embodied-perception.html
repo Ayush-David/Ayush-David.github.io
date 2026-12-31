@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayush R David | Robotics &amp; Embodied Perception</title>
+  <meta name="description" content="Physical AI and embodied perception platform integrating LeRobot SO-ARM101, ZED 2i stereo, RealSense D415, YDLIDAR G2, ROS 2, and NVIDIA Jetson to investigate physical grounding.">
+  <meta name="author" content="Ayush R David">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ayush-david.github.io/projects/embodied-perception.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ayush R David">
+  <meta property="og:title" content="Ayush R David | Robotics &amp; Embodied Perception">
+  <meta property="og:description" content="Experimental workbench for 3D perception, sensor calibration, ROS 2, and physical grounding on SO-ARM101.">
+  <meta property="og:url" content="https://ayush-david.github.io/projects/embodied-perception.html">
+  <meta property="og:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ayush R David | Robotics &amp; Embodied Perception">
+  <meta name="twitter:description" content="Embodied perception platform: SO-ARM101, stereo depth, LiDAR, ROS 2, and Jetson.">
+  <meta name="twitter:image" content="https://ayush-david.github.io/images/social/og-card.png">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Physical AI & Embodied Perception Platform",
+    "url": "https://ayush-david.github.io/projects/embodied-perception.html",
+    "author": { "@id": "https://ayush-david.github.io/#person" },
+    "description": "Ongoing experimental robotics and 3D perception workbench integrating SO-ARM101, ZED 2i, RealSense D415, YDLIDAR G2, ROS 2, and NVIDIA Jetson.",
+    "keywords": ["Embodied AI", "Robotics", "SO-ARM101", "ROS 2", "3D Perception", "Sensor Fusion"],
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ayush-david.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://ayush-david.github.io/projects/" },
+        { "@type": "ListItem", "position": 3, "name": "Embodied Perception", "item": "https://ayush-david.github.io/projects/embodied-perception.html" }
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body data-section="robotics">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../index.html">Ayush R David</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+      <label class="hamburger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#research-vision">Research</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Writing</a>
+        <a href="../documents/resume.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-header">
+      <div class="section-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span><a href="index.html">Projects</a><span>/</span><span>Embodied Perception</span>
+        </nav>
+        <p class="section-eyebrow">Embodied AI · Robotics · Active Experimental Platform</p>
+        <h1>Physical AI &amp; Embodied Perception Platform</h1>
+        <p class="case-lead">An ongoing experimental robotics workbench connecting multi-sensor 3D perception (stereo depth, RGB-D, 2D LiDAR), ROS 2 coordinate-frame calibration, and manipulation hardware (LeRobot SO-ARM101) on NVIDIA Jetson.</p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="case-meta-label">Domain</span><span class="case-meta-value">Embodied AI &amp; Robotics</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Platform</span><span class="case-meta-value">LeRobot SO-ARM101</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Sensors</span><span class="case-meta-value">ZED 2i · D415 · YDLIDAR G2</span></div>
+          <div class="case-meta-item"><span class="case-meta-label">Status</span><span class="case-meta-value">In Development (Active)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="section-inner">
+        <article class="case-section">
+          <h2>Overview &amp; Problem Statement</h2>
+          <p>Getting individual perception models or robot drivers to run in isolation is only the first step. In physical manipulation environments, the core engineering challenge is getting heterogeneous sensors and actuators to agree on a shared, calibrated representation of 3D space—and knowing when a predicted state can be trusted for action.</p>
+          <div class="callout-box">
+            <strong>Ongoing Research Question — "When Is a Future Physical?":</strong> This platform serves as the testbed for investigating how predicted future states (object poses, occupancy, contact geometry) can be checked against geometric and physical constraints, how prediction uncertainty should be quantified, and when a system should fall back to direct sensor observations instead of acting on an uncertain prediction. <em>This is an active research exploration, not a claimed completed world model.</em>
+          </div>
+          <figure class="case-figure">
+            <img src="../images/projects/embodied-ai.svg" alt="ROS 2 coordinate frame and multi-sensor embodied perception architecture diagram" width="560" height="320" loading="eager">
+            <figcaption>System architecture linking ZED 2i, RealSense D415, and YDLIDAR G2 into ROS 2 TF calibration and SO-ARM101 actuation.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case-section">
+          <h2>My Contribution &amp; System Architecture</h2>
+          <ul>
+            <li><strong>Hardware Integration:</strong> Assembling and interfacing the LeRobot SO-ARM101 leader/follower manipulation setup with ZED 2i stereo, Intel RealSense D415, and YDLIDAR G2 sensors on NVIDIA Jetson compute.</li>
+            <li><strong>ROS 2 &amp; Calibration Infrastructure:</strong> Defining unified URDF/TF coordinate-frame trees, extrinsic camera-to-robot calibration workflows, and synchronized topic pipelines.</li>
+            <li><strong>3D Perception &amp; Reconstruction:</strong> Building point-cloud and depth-estimation ingestion pipelines for workspace geometry and object localization.</li>
+          </ul>
+        </article>
+
+        <article class="case-section">
+          <h2>Current Status &amp; Honest Scope</h2>
+          <ul>
+            <li><strong>Available &amp; Interfaced:</strong> SO-ARM101 hardware, ZED 2i, RealSense D415, YDLIDAR G2, and NVIDIA Jetson AGX Thor / Orin Nano compute.</li>
+            <li><strong>Currently Testing:</strong> Multi-sensor synchronization, extrinsic calibration stability, and ROS 2 TF consistency across sensor modalities.</li>
+            <li><strong>Planned Experiments:</strong> Quantitative spatial-consistency benchmarks, uncertainty-aware fallback triggers, and closed-loop manipulation validation.</li>
+          </ul>
+          <p>See the <a href="../lab.html">Laboratory &amp; Experimental Infrastructure page</a> for the full hardware inventory and integration matrix.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Ayush R David · Research Engineer · Robotics, Embodied AI &amp; Intelligent Systems</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">All Projects</a>
+        <a href="../lab.html">Lab</a>
+        <a href="mailto:ayushr@karunya.edu.in">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

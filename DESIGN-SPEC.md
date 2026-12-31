@@ -33,7 +33,9 @@ This document is the updated, implementation-ready design specification for the 
 ## Components (behavior and appearance)
 - Navigation: White surface, 0.5px border, active nav indicated by 1.5px bottom border matching text color.
 - Hero: White card on #fafafa background; eyebrow, hero name, role, two CTAs (primary filled, secondary outlined), small affiliation line.
-- Project cards: White card, 0.5px border, border-radius ≤ 12px (prefer 12px), thumbnail area uses #f3f4f6, hover: translateY(-3px) (or -4px) + --shadow-card-hover, transition ~180ms.
+- Project cards: White card, 0.5px border, border-radius ≤ 12px (prefer 12px), thumbnail area uses #f3f4f6 (supports SVG, raster, or muted looping video demos), hover: translateY(-3px) (or -4px) + --shadow-card-hover, transition ~180ms. Cap each card to 2–3 metric badges and 4–5 stack tags for scannability.
+- Section headers & bands: Optional mono section eyebrows (11px JetBrains Mono uppercase) above 24px/600 section headings; alternating #ffffff and #fafafa section backgrounds allowed.
+- Quick-jump search: Optional native `<dialog>` triggered by Ctrl+K / Cmd+K using white surface and 0.5px border.
 - Badges: Metric badges use green pill style; hackathon/rank use blue pill; badges use mono font and capsule radius.
 - Technical reports: Numbered list card style with title, meta, and link placeholder.
 - Timeline: Left rule with dot markers; dot outlines use border and timeline line color.
@@ -48,6 +50,11 @@ This document is the updated, implementation-ready design specification for the 
 --color-text-body: #374151
 --color-text-muted: #6b7280
 --color-accent: #2563eb
+--color-section-accent: var(--color-accent)
+--color-accent-robotics: #0f766e
+--color-accent-industrial: #c66a35
+--color-accent-autonomous: #536b91
+--color-accent-scientific-ml: #855b83
 --color-cta-bg: #111827
 --color-cta-text: #ffffff
 --color-badge-green-bg: #f0fdf4
@@ -56,6 +63,12 @@ This document is the updated, implementation-ready design specification for the 
 --color-badge-blue-bg: #eff6ff
 --color-badge-blue-border: #bfdbfe
 --color-badge-blue-text: #1e40af
+--color-status-warning-bg: #fffbeb
+--color-status-warning-border: #fde68a
+--color-status-warning-text: #92400e
+--color-status-error-bg: #fef2f2
+--color-status-error-border: #fecaca
+--color-status-error-text: #991b1b
 --color-timeline-line: #e5e7eb
 --color-active-underline: #111827
 --radius-sm: 4px
@@ -70,7 +83,24 @@ This document is the updated, implementation-ready design specification for the 
 
 ## Absolute rules (DO / DO NOT)
 - DO: Use white cards on #fafafa page; 0.5px borders; Inter only for main UI; metric badges green, rank badges blue; card hover translateY + shadow (180ms); active nav underline 1.5px; section headings 24px/600; hero name letter-spacing -0.02em.
-- DO NOT: No dark mode; no gradients; no drop shadows on static elements (only on :hover); max 2 accent colors (blue + green); no bold body text; no border-radius > 12px on cards; no animations beyond hover transitions; use only white and #fafafa for section backgrounds.
+- DO NOT: No dark mode; no gradients; no drop shadows on static elements (only on :hover); no bold body text; no border-radius > 12px on cards; no animations beyond hover transitions; use only white and #fafafa for section backgrounds.
+
+## Colour Architecture — Global Identity with Section Accents
+
+### 1. Design principle
+Maintain one consistent global design system across the entire website. Individual research disciplines and project categories may use distinct accent colours, without creating independent visual themes.
+
+### 2. Section accent tokens
+- Global / Research (`data-section="research"`): `#2563eb`
+- Robotics / Embodied AI (`data-section="robotics"`): `#0f766e`
+- Industrial AI (`data-section="industrial"`): `#c66a35`
+- Autonomous Systems (`data-section="autonomous"`): `#536b91`
+- Scientific ML (`data-section="scientific-ml"`): `#855b83`
+
+### 3. Usage & restrictions
+- **Permitted uses:** Section eyebrows, active navigation indicators, project category labels, small decorative rules, relevant links/secondary actions, and chart series.
+- **Restrictions:** Never change global page background (`#fafafa`), never introduce a different typography system, never recolour the entire navigation, never use section accents as full-card backgrounds, never introduce more than one dominant section accent at a time, and never use accent colours as a substitute for semantic status colours (green = success, blue = info, amber = warning, red = error).
+- **Accessibility:** Always pair category/status colours with explicit text labels and maintain readable contrast.
 
 ## Google Fonts (paste into <head> as first lines)
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +115,7 @@ This document is the updated, implementation-ready design specification for the 
 ## Quick checklist for PR reviews
 - [ ] Fonts limited to Inter + JetBrains Mono only
 - [ ] No external animation libraries (AOS, particles, etc.)
-- [ ] Exactly three selected-work project cards on the home page
+- [ ] Three to four selected-work project cards on the home page (2×2 grid for 4 cards, 2–3 badges & 4–5 tags per card)
 - [ ] Metric badges show approved numbers and use green pill style
 - [ ] Section backgrounds limited to white and #fafafa
 - [ ] Card hover uses translateY + --shadow-card-hover only
