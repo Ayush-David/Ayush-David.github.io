@@ -5,6 +5,8 @@
 
 > *Building intelligent systems that connect perception, algorithms, software, and physical environments.*
 
+![Ayush R David — Research & Systems Map](images/social/readme-architecture.svg)
+
 ---
 
 ## The Thread Through My Work
@@ -34,6 +36,13 @@ This is an active experimental direction on the workbench—not a claim of a com
 ## Why This Portfolio Is Built This Way
 
 This site is intentionally **academic, light-first, and static** (plain HTML, CSS, and vanilla JavaScript—no frameworks, no build step, no flashy animations). It is designed to separate **published results**, **deployed engineering systems**, and **ongoing experiments** honestly, while remaining fast and accessible on everything from a 1920px monitor to a 320px phone.
+
+### System Architecture Snapshots
+
+| Embodied Perception Workbench | Real-Time Edge Vision | Autonomous Systems &amp; HIL |
+| :---: | :---: | :---: |
+| ![Embodied Perception](images/projects/embodied-ai.svg) | ![Edge Vision](images/projects/edge-vision.svg) | ![HIL Testbench](images/projects/hil-av.svg) |
+| [Case Study →](https://ayush-david.github.io/projects/embodied-perception.html) | [Case Study →](https://ayush-david.github.io/projects/real-time-edge-vision.html) | [Case Study →](https://ayush-david.github.io/projects/autonomous-systems-hil.html) |
 
 ---
 

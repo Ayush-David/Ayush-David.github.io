@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="Ayush R David Engineering Evolution and Research Architecture">
+  <rect width="960" height="360" fill="#fafafa"/>
+  <rect x="20" y="20" width="920" height="320" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="44" y="54" fill="#2563eb" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.08em">AYUSH R DAVID · RESEARCH &amp; SYSTEMS MAP</text>
+  <text x="44" y="82" fill="#111827" font-family="Inter, sans-serif" font-size="20" font-weight="600">Connecting Perception, Algorithms, Software, and Physical Environments</text>
+
+  <!-- Pillar 1: Scientific ML -->
+  <rect x="44" y="106" width="206" height="168" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="44" y="106" width="206" height="4" rx="2" fill="#855b83"/>
+  <text x="60" y="132" fill="#855b83" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">01 · SCIENTIFIC ML</text>
+  <text x="60" y="156" fill="#111827" font-family="Inter, sans-serif" font-size="14" font-weight="600">Physics-Guided Vision</text>
+  <text x="60" y="180" fill="#374151" font-family="Inter, sans-serif" font-size="12">• Thermal SR (IEEE ICECA '26)</text>
+  <text x="60" y="200" fill="#374151" font-family="Inter, sans-serif" font-size="12">• Satellite SR (ISRO BAH '25)</text>
+  <text x="60" y="220" fill="#374151" font-family="Inter, sans-serif" font-size="12">• Planck Radiance Constraints</text>
+  <text x="60" y="256" fill="#6b7280" font-family="JetBrains Mono, monospace" font-size="10">0.9203 SSIM · 41.45 dB</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M250 190 H266" stroke="#d1d5db" stroke-width="1.5"/>
+  <polygon points="263,186 269,190 263,194" fill="#d1d5db"/>
+
+  <!-- Pillar 2: Edge & Industrial AI -->
+  <rect x="269" y="106" width="206" height="168" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="269" y="106" width="206" height="4" rx="2" fill="#c66a35"/>
+  <text x="285" y="132" fill="#c66a35" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">02 · INDUSTRIAL &amp; EDGE AI</text>
+  <text x="285" y="156" fill="#111827" font-family="Inter, sans-serif" font-size="14" font-weight="600">Real-Time Systems</text>
+  <text x="285" y="180" fill="#374151" font-family="Inter, sans-serif" font-size="12">• ARTPARK @ IISc Industry 5.0</text>
+  <text x="285" y="200" fill="#374151" font-family="Inter, sans-serif" font-size="12">• DeepStream · 10+ CCTV Feeds</text>
+  <text x="285" y="220" fill="#374151" font-family="Inter, sans-serif" font-size="12">• Kafka · FastAPI · vLLM + RAG</text>
+  <text x="285" y="256" fill="#6b7280" font-family="JetBrains Mono, monospace" font-size="10">Jetson Thor · Orin Nano</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M475 190 H491" stroke="#d1d5db" stroke-width="1.5"/>
+  <polygon points="488,186 494,190 488,194" fill="#d1d5db"/>
+
+  <!-- Pillar 3: Autonomous & HIL -->
+  <rect x="494" y="106" width="206" height="168" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="494" y="106" width="206" height="4" rx="2" fill="#536b91"/>
+  <text x="510" y="132" fill="#536b91" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">03 · AUTONOMOUS &amp; HIL</text>
+  <text x="510" y="156" fill="#111827" font-family="Inter, sans-serif" font-size="14" font-weight="600">Closed-Loop Testing</text>
+  <text x="510" y="180" fill="#374151" font-family="Inter, sans-serif" font-size="12">• CARLA + Autoware (C++)</text>
+  <text x="510" y="200" fill="#374151" font-family="Inter, sans-serif" font-size="12">• ROS 2 · CAN · MQTT</text>
+  <text x="510" y="220" fill="#374151" font-family="Inter, sans-serif" font-size="12">• Perception-to-Control Loop</text>
+  <text x="510" y="256" fill="#6b7280" font-family="JetBrains Mono, monospace" font-size="10">Baseline Implemented</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M700 190 H716" stroke="#d1d5db" stroke-width="1.5"/>
+  <polygon points="713,186 719,190 713,194" fill="#d1d5db"/>
+
+  <!-- Pillar 4: Embodied AI -->
+  <rect x="719" y="106" width="197" height="168" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="719" y="106" width="197" height="4" rx="2" fill="#0f766e"/>
+  <text x="735" y="132" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">04 · ACTIVE EXPLORATION</text>
+  <text x="735" y="156" fill="#111827" font-family="Inter, sans-serif" font-size="14" font-weight="600">Embodied Perception</text>
+  <text x="735" y="180" fill="#374151" font-family="Inter, sans-serif" font-size="12">• SO-ARM101 · ZED 2i · D415</text>
+  <text x="735" y="200" fill="#374151" font-family="Inter, sans-serif" font-size="12">• YDLIDAR G2 · ROS 2 TF</text>
+  <text x="735" y="220" fill="#374151" font-family="Inter, sans-serif" font-size="12">• Uncertainty &amp; Grounding</text>
+  <text x="735" y="256" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10">When Is a Future Physical?</text>
+
+  <!-- Footer bar -->
+  <line x1="44" y1="296" x2="916" y2="296" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="44" y="320" fill="#6b7280" font-family="JetBrains Mono, monospace" font-size="11">https://ayush-david.github.io/  ·  Static HTML/CSS/JS  ·  IEEE ICECA 2026  ·  ISRO BAH 2025 (4th)</text>
+</svg>
