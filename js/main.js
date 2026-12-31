@@ -12,10 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { rootMargin: '-35% 0px -55% 0px', threshold: [0.15, 0.3, 0.6] });
 
   sections.forEach(section => observer.observe(section));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Initialize UI enhancements
   try {
-    initScrollAnimations();
-    initProfessionalAnimations();
+    if (!prefersReducedMotion) {
+      initScrollAnimations();
+      initProfessionalAnimations();
+    }
     initBackToTop();
     initQuickJump();
     initBibtexCopy();
