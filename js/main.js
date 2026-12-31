@@ -26,13 +26,19 @@ document.addEventListener('DOMContentLoaded', () => {
     console.warn('UI init error', e);
   }
 
-  // Hamburger visual toggle for small screens
+  // Hamburger visual toggle & auto-close on link click for small screens
   const navToggle = document.getElementById('nav-toggle');
   const hamburger = document.querySelector('.hamburger');
   if (navToggle && hamburger) {
     navToggle.addEventListener('change', () => {
       if (navToggle.checked) hamburger.classList.add('active');
       else hamburger.classList.remove('active');
+    });
+    document.querySelectorAll('.site-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.checked = false;
+        hamburger.classList.remove('active');
+      });
     });
   }
 });
