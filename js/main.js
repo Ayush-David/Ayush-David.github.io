@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     initScrollAnimations();
     initProfessionalAnimations();
-    initParallaxScroll();
     initBackToTop();
     initQuickJump();
     initBibtexCopy();
@@ -148,39 +147,7 @@ function initProjectFilters() {
   });
 }
 
-// Parallax scroll effects
-function initParallaxScroll() {
-  let ticking = false;
-  
-  function updateParallax() {
-    const scrolled = window.pageYOffset;
-    
-    // Hero parallax
-    const hero = document.querySelector('.hero');
-    if (hero) {
-      const rate = scrolled * 0.5;
-      hero.style.transform = `translateY(${rate}px)`;
-    }
-    
-    // Floating elements
-    const floatingElements = document.querySelectorAll('.hero-media img');
-    floatingElements.forEach(el => {
-      const rate = scrolled * 0.3;
-      el.style.transform = `translateY(${rate}px)`;
-    });
-    
-    ticking = false;
-  }
-  
-  function requestTick() {
-    if (!ticking) {
-      requestAnimationFrame(updateParallax);
-      ticking = true;
-    }
-  }
-  
-  window.addEventListener('scroll', requestTick);
-}
+// Scroll parallax intentionally omitted for layout stability and reduced-motion accessibility.
 
 // Add CSS animations
 const animationStyles = document.createElement('style');

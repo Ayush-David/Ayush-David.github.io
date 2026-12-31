@@ -96,6 +96,19 @@
         </article>
 
         <article class="case-section">
+          <h2>NVIDIA Occupancy Analytics — 10+ Live CCTV Feeds</h2>
+          <p>A core deployment in this work is a real-time occupancy analytics pipeline built around hardware-accelerated video decoding and streaming telemetry:</p>
+          <div class="callout-box">
+            <strong>Pipeline Architecture:</strong> <code>RTSP Cameras (10+ Feeds) → NVIDIA DeepStream Inference → Apache Kafka → PostgreSQL → Grafana</code>
+          </div>
+          <ul>
+            <li><strong>Live Camera Ingestion &amp; Inference:</strong> Decoded concurrent RTSP streams directly on GPU via NVIDIA DeepStream, extracting occupancy counts and zone-level events at low latency.</li>
+            <li><strong>Streaming &amp; Persistence:</strong> Published structured detection events through Apache Kafka into PostgreSQL time-series/relational tables for historical querying.</li>
+            <li><strong>Monitoring &amp; Privacy:</strong> Surfaced real-time occupancy metrics on Grafana dashboards without exposing raw surveillance footage.</li>
+          </ul>
+        </article>
+
+        <article class="case-section">
           <h2>Distinct Engineering Contributions</h2>
           <ul>
             <li><strong>Multi-Stream Occupancy Analytics (10+ Live CCTV Feeds):</strong> Engineered a concurrent RTSP ingestion and inference pipeline tracking spatial occupancy across 10+ live camera feeds without exposing raw surveillance footage.</li>

@@ -3,14 +3,16 @@
 This document is the updated, implementation-ready design specification for the site, derived from the provided HTML theme instructions (palette, typography, components, CSS variables, and rules).
 
 ## Overview
-- Purpose: Single-page research portfolio (static HTML/CSS/JS) following the Dhruv-style theme excerpt supplied.
+- Purpose: Hybrid static research & engineering portfolio (HTML/CSS/vanilla JS) — curated single-page homepage (`index.html`), filterable project archive & 6 standalone case studies (`projects/`), dedicated Engineering & Technical Practice page (`lab.html`), self-contained technical reports (`documents/reports/`), and `404.html`.
 - Target: GitHub Pages, no build step, no JS/CSS frameworks, Inter + JetBrains Mono only.
 
 ## Files to reference
 - Main site: [index.html](index.html)
+- Project archive & case studies: [projects/index.html](projects/index.html)
+- Engineering & Technical Practice: [lab.html](lab.html)
 - Stylesheet: [css/style.css](css/style.css)
 - Minimal JS: [js/main.js](js/main.js)
-- Project thumbnails: [images/projects](images/projects)
+- Project thumbnails & diagrams: [images/projects](images/projects)
 
 ## Colour palette (primary values)
 - Page background: #fafafa
@@ -83,7 +85,7 @@ This document is the updated, implementation-ready design specification for the 
 
 ## Absolute rules (DO / DO NOT)
 - DO: Use white cards on #fafafa page; 0.5px borders; Inter only for main UI; metric badges green, rank badges blue; card hover translateY + shadow (180ms); active nav underline 1.5px; section headings 24px/600; hero name letter-spacing -0.02em.
-- DO NOT: No dark mode; no gradients; no drop shadows on static elements (only on :hover); no bold body text; no border-radius > 12px on cards; no animations beyond hover transitions; use only white and #fafafa for section backgrounds.
+- DO NOT: No dark mode; no gradients; no drop shadows on static elements (only on :hover); no bold body text; no border-radius > 12px on cards; no scroll parallax or animations beyond hover transitions (respect `prefers-reduced-motion`); use only white and #fafafa for section backgrounds.
 
 ## Colour Architecture — Global Identity with Section Accents
 
