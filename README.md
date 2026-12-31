@@ -1,65 +1,50 @@
-# Portfolio (static)
+# Ayush R David
 
-This is a static portfolio scaffold intended for a Computer Vision Engineer. It's GitHub Pages compatible.
+**Research Engineer | Robotics · Embodied AI · Intelligent Systems**  
+**Live Portfolio:** [ayush-david.github.io](https://ayush-david.github.io/) · **LinkedIn:** [linkedin.com/in/ayush-david](https://www.linkedin.com/in/ayush-david/)
 
-Structure:
+> *Building intelligent systems that connect perception, algorithms, software, and physical environments.*
 
-- index.html — main site
-- css/ — styles
-- js/ — scripts
-- images/ — placeholders
-- documents/resume.pdf — place your resume here (the attached resume has been copied)
+---
 
-How to use:
+## The Thread Through My Work
 
-1. Replace placeholder text, images, and links with your real content.
-2. Update `index.html` meta tags and `canonical` URL to your site.
-3. Commit to a repository named `username.github.io` (or enable Pages on `gh-pages` branch).
+I am a B.Tech Computer Science and Engineering (Artificial Intelligence) undergraduate at Karunya Institute of Technology and Sciences (expected graduation: 2027) and a former Research Intern at **ARTPARK @ IISc, Bengaluru**.
 
-Feature branch for hackathon showcase
-------------------------------------
+My work did not start with a single fixed domain—it evolved by following hard constraints across different environments:
 
-This repo includes a proposed UI update introducing a Project Detail modal and a "Hackathon Achievements" section. Changes are intended to be developed on a feature branch named `feat/hackathon-showcase-2025` prior to merging to `main`.
+- **Scientific ML & Remote Sensing** taught me to respect physical laws and evaluation limits when high-resolution ground truth does not exist—from fusing multi-frame satellite imagery (**ISRO BAH 2025, 4th Nationally**) to baking Planck-law radiance constraints into thermal super-resolution (**IEEE ICECA 2026**, **SIH 2025 National Finalist**).
+- **Real-Time Edge Vision & Distributed Systems** taught me what happens when models leave notebooks and hit live streams—deploying **NVIDIA DeepStream** and multi-camera occupancy analytics across 10+ live RTSP feeds on Jetson hardware, and engineering distributed **Kafka / FastAPI** pipelines paired with an on-premise **vLLM + RAG** operational copilot at **ARTPARK @ IISc**.
+- **Autonomous Simulation & Embodied Perception** brought those threads into closed-loop physical space—bridging **CARLA + Autoware** in C++ for hardware-in-the-loop (HIL) validation, and integrating stereo depth (**ZED 2i**, **RealSense D415**), **2D LiDAR**, **ROS 2**, and **SO-ARM101** manipulation hardware on Jetson.
 
-What's included on that branch:
-- Enhanced project modal (role, technologies, outcomes, embedded demo video).
-- New "Hackathon Achievements" section with logos and concise summaries.
-- CSS and JS updates for responsive modal behavior and accessibility.
+---
 
-To create and work on the branch locally:
+## What I Am Exploring Now: *"When Is a Future Physical?"*
+
+Getting each sensor or model working on its own is only the beginning. The harder problem in embodied AI is getting perception, prediction, and physical reality to agree:
+
+- How does a system verify that a predicted future state—object poses, occupancy, or contact geometry—is consistent with geometric and physical constraints?
+- How should it quantify uncertainty under occlusion or sensor noise?
+- When should it trust an internal prediction, and when should it fall back to direct sensing?
+
+This is an active experimental direction on the workbench—not a claim of a completed world model.
+
+---
+
+## Why This Portfolio Is Built This Way
+
+This site is intentionally **academic, light-first, and static** (plain HTML, CSS, and vanilla JavaScript—no frameworks, no build step, no flashy animations). It is designed to separate **published results**, **deployed engineering systems**, and **ongoing experiments** honestly, while remaining fast and accessible on everything from a 1920px monitor to a 320px phone.
+
+---
+
+## Explore & Run Locally
+
+- **Homepage:** [https://ayush-david.github.io/](https://ayush-david.github.io/)
+- **Project Case Studies & Archive:** [https://ayush-david.github.io/projects/](https://ayush-david.github.io/projects/)
+- **Engineering & Technical Practice:** [https://ayush-david.github.io/lab.html](https://ayush-david.github.io/lab.html)
+
+Preview locally with Python:
 
 ```bash
-git checkout -b feat/hackathon-showcase-2025
-# make changes, then
-git add .
-git commit -m "feat: add hackathon achievements and enhanced project modal"
-git push -u origin feat/hackathon-showcase-2025
-This repository contains only the static `portfolio/` site. The minimal Node/Express dev server that existed in an earlier branch has been removed to keep this branch GitHub Pages ready.
-
-If you need a local backend for contact forms or to expose private values like PHONE, consider one of the following:
-
-- Re-adding a lightweight dev server in a separate branch.
-- Using a third-party form service (Formspree, Netlify Forms) or a serverless function.
-- Storing sensitive values like PHONE in a secure secret manager or environment variables when running a server.
-
-For production, wire contact endpoints to an email provider or webhook and keep secrets out of the repo.
-
-Recommended additions:
-- minify CSS/JS for production
-- add real project pages or modals
-- integrate form backend (Formspree, Netlify Forms) if you want contact messages
-
-Publishing on GitHub Pages (automatic)
-
-Option A — Repository named `yourusername.github.io`:
-- Push the repository to GitHub under the name `yourusername.github.io` and GitHub Pages will serve the `main` branch automatically.
-
-Option B — Use `gh-pages` branch (recommended for project sites):
-- This repo includes a GitHub Actions workflow that will deploy the `portfolio/` folder to the `gh-pages` branch on push to `main`.
-- To enable: commit and push the repo to GitHub, then enable Actions if prompted. Pages will serve the `gh-pages` branch.
-
-Notes:
-- Update the `homepage`/canonical URL in `index.html` before publishing.
-- Replace the Font Awesome kit placeholder in `index.html` if you need icons.
-- The deploy workflow requires a writeable GITHUB_TOKEN (default provided by Actions).
-
+python3 -m http.server 8000 --bind 127.0.0.1
+```
