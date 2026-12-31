@@ -28,6 +28,7 @@
   <link rel="me" href="https://github.com/Ayush-David">
   <link rel="me" href="https://www.linkedin.com/in/ayush-david/">
   <meta name="theme-color" content="#fafafa">
+  <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -261,8 +262,8 @@
 
     .hero-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 96px;
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 2rem;
       align-items: start;
     }
 
@@ -346,11 +347,12 @@
     }
 
     .hero-avatar {
-      width: 96px;
-      height: 96px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
       object-fit: cover;
       justify-self: end;
+      border: 0.5px solid var(--border);
     }
 
     @media (max-width: 960px) {
@@ -361,6 +363,8 @@
       .hero-avatar {
         justify-self: start;
         order: -1;
+        width: 120px;
+        height: 120px;
       }
     }
 
@@ -423,6 +427,7 @@
         <a href="#publications">Writing</a>
         <a href="documents/resume.pdf" download>CV</a>
         <button type="button" class="nav-search-btn" id="open-quick-jump" aria-label="Search site">Search <kbd>⌘K</kbd></button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">Dark</button>
       </nav>
     </div>
   </header>
@@ -449,7 +454,7 @@
           </div>
           <p class="hero-affiliation">Former Research Intern · ARTPARK @ IISc, Bengaluru · NVIDIA Student Network Lead · Exploring physical AI on SO-ARM101 &amp; Jetson</p>
         </div>
-        <img class="hero-avatar" src="images/profile/hero.png" alt="Ayush R David" width="96" height="96"
+        <img class="hero-avatar" src="images/profile/hero.png" alt="Ayush R David" width="156" height="156"
           loading="eager" decoding="async">
       </div>
     </section>

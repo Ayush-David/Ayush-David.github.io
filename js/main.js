@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initQuickJump();
     initBibtexCopy();
     initProjectFilters();
+    initThemeToggle();
   } catch (e) {
     // non-fatal
     console.warn('UI init error', e);
@@ -121,6 +122,35 @@ function initBackToTop() {
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
+    });
+  });
+}
+
+function initThemeToggle() {
+  const buttons = [...document.querySelectorAll('#theme-toggle, .theme-toggle')];
+  if (!buttons.length) return;
+
+  const applyTheme = (theme) => {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    buttons.forEach(btn => {
+      const isDark = theme === 'dark';
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.textContent = isDark ? 'Light' : 'Dark';
+    });
+  };
+
+  const saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(saved);
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
     });
   });
 }

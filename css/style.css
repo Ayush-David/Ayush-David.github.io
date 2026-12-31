@@ -38,6 +38,41 @@
   --max-width: 1140px;
 }
 
+[data-theme="dark"] {
+  --color-bg: #111317;
+  --color-surface: #181b20;
+  --color-surface-muted: #1f2329;
+  --color-border: #2b303a;
+  --color-border-strong: #3d4452;
+  --color-text-primary: #f3f4f6;
+  --color-text-body: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-accent: #60a5fa;
+  --color-cta-bg: #f3f4f6;
+  --color-cta-text: #111827;
+  --color-badge-green-bg: rgba(22, 101, 52, 0.25);
+  --color-badge-green-border: rgba(74, 222, 128, 0.35);
+  --color-badge-green-text: #86efac;
+  --color-badge-blue-bg: rgba(30, 64, 175, 0.28);
+  --color-badge-blue-border: rgba(96, 165, 250, 0.35);
+  --color-badge-blue-text: #93c5fd;
+  --color-status-warning-bg: rgba(146, 64, 14, 0.28);
+  --color-status-warning-border: rgba(251, 191, 36, 0.35);
+  --color-status-warning-text: #fcd34d;
+  --color-status-error-bg: rgba(153, 27, 27, 0.28);
+  --color-status-error-border: rgba(248, 113, 113, 0.35);
+  --color-status-error-text: #fca5a5;
+  --color-timeline-line: #2b303a;
+  --color-active-underline: #f3f4f6;
+  --shadow-card-hover: 0 4px 20px rgba(0,0,0,0.35);
+}
+
+[data-theme="dark"] [data-section="robotics"] { --color-section-accent: #2dd4bf; }
+[data-theme="dark"] [data-section="industrial"] { --color-section-accent: #fb923c; }
+[data-theme="dark"] [data-section="autonomous"] { --color-section-accent: #93c5fd; }
+[data-theme="dark"] [data-section="scientific-ml"] { --color-section-accent: #c084fc; }
+[data-theme="dark"] [data-section="research"] { --color-section-accent: #60a5fa; }
+
 * { box-sizing: border-box; }
 
 /* Scoped section & discipline accent tokens */
@@ -87,7 +122,7 @@ a:focus, button:focus { outline: 2px solid var(--color-accent); outline-offset: 
 
 .hero { position: relative; z-index: 1; background: var(--color-bg); padding-top: 80px; padding-bottom: 80px; }
 #research-vision { position: relative; z-index: 2; background: var(--color-bg); padding-top: 4rem; }
-.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 1.5rem; align-items: start; }
+.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 2rem; align-items: start; }
 .hero-copy { max-width: 720px; }
 .eyebrow { margin: 0 0 0.7rem; color: var(--color-text-body); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.79rem; }
 .hero h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; }
@@ -101,8 +136,9 @@ a:focus, button:focus { outline: 2px solid var(--color-accent); outline-offset: 
 .hero-affiliation { margin: 1.25rem 0 0; color: var(--color-text-body); font-size: 0.95rem; }
 .hero-interests { margin: 1.15rem 0 0; padding: 0.85rem 1rem; background: var(--color-surface); border: 0.5px solid var(--color-border); border-radius: var(--radius-md); display: grid; gap: 0.4rem; font-size: 0.9rem; color: var(--color-text-body); max-width: 48rem; }
 .hero-interests strong { color: var(--color-text-primary); font-weight: 600; }
-.hero-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; justify-self: end; }
-@media (max-width: 960px) { .hero-layout { grid-template-columns: 1fr; } .hero-avatar { justify-self: start; order: -1; } }
+.hero-avatar { width: 156px; height: 156px; border-radius: 50%; object-fit: cover; justify-self: end; border: 0.5px solid var(--color-border); }
+@media (max-width: 960px) { .hero-layout { grid-template-columns: 1fr; } .hero-avatar { justify-self: start; order: -1; width: 120px; height: 120px; } }
+@media (max-width: 720px) { .hero-avatar { width: 108px; height: 108px; } }
 @media (max-width: 720px) { .section { padding: 4rem 0; } .hamburger { display: inline-flex; } .site-nav { position: absolute; top: 56px; left: 0; right: 0; display: grid; padding: 0.5rem 1rem 0.75rem; background: var(--color-surface); border-bottom: 1px solid var(--color-border); transform: scaleY(0); opacity: 0; pointer-events: none; transform-origin: top; transition: transform var(--transition-fast), opacity var(--transition-fast); } .site-nav a { padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); } .nav-toggle:checked ~ .site-nav { transform: scaleY(1); opacity: 1; pointer-events: auto; } .nav-toggle:checked ~ .hamburger span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); } .nav-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; } .nav-toggle:checked ~ .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); } }
 
 .split-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem; align-items: start; }
@@ -284,7 +320,8 @@ tbody tr:hover { background: var(--color-surface-muted); }
   .hero h1 { font-size: 1.75rem; }
 }
 
-/* Standalone Case Studies, Lab & Footer */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 32px; padding: 0.25rem 0.65rem; border-radius: var(--radius-pill); border: 0.5px solid var(--color-border); background: var(--color-surface-muted); color: var(--color-text-body); font: 500 0.78rem/1 var(--font-mono); cursor: pointer; transition: border-color var(--transition-fast), color var(--transition-fast); }
+.theme-toggle:hover { border-color: var(--color-border-strong); color: var(--color-text-primary); }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0 0 1.25rem; font: 400 0.78rem/1.4 var(--font-mono); color: var(--color-text-muted); }
 .breadcrumb a { color: var(--color-text-muted); }
 .breadcrumb a:hover { color: var(--color-section-accent); }
@@ -766,7 +803,8 @@ details p {
   }
 }
 
-/* Standalone Case Studies, Lab & Footer */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 32px; padding: 0.25rem 0.65rem; border-radius: var(--radius-pill); border: 0.5px solid var(--color-border); background: var(--color-surface-muted); color: var(--color-text-body); font: 500 0.78rem/1 var(--font-mono); cursor: pointer; transition: border-color var(--transition-fast), color var(--transition-fast); }
+.theme-toggle:hover { border-color: var(--color-border-strong); color: var(--color-text-primary); }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0 0 1.25rem; font: 400 0.78rem/1.4 var(--font-mono); color: var(--color-text-muted); }
 .breadcrumb a { color: var(--color-text-muted); }
 .breadcrumb a:hover { color: var(--color-section-accent); }
