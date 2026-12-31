@@ -5,21 +5,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ayush R David | Engineering &amp; Technical Practice</title>
-  <meta name="description" content="Engineering and technical practice: institutional and workbench hardware (SO-ARM101, ZED 2i, RealSense D415, YDLIDAR G2, NVIDIA Jetson), physical prototyping, 3D printing, CO2 laser cutting, and ROS 2 integration.">
+  <meta name="description" content="Hands-on engineering and technical practice by Ayush R David across depth sensing (RealSense D415, ZED 2i), YDLIDAR G2, NVIDIA Jetson edge platforms (Nano to AGX Thor), JetBot, Duckietown, SO-ARM101, 3D printing, and CO2 laser cutting.">
   <meta name="author" content="Ayush R David">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://ayush-david.github.io/lab.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ayush R David">
-  <meta property="og:title" content="Ayush R David | Laboratory &amp; Experimental Infrastructure">
-  <meta property="og:description" content="Physical AI workbench hardware inventory, sensor calibration, and ROS 2 experimental infrastructure.">
+  <meta property="og:title" content="Ayush R David | Engineering &amp; Technical Practice">
+  <meta property="og:description" content="Sensing, spatial perception, NVIDIA Jetson edge computing, mobile &amp; manipulation robotics, and physical fabrication.">
   <meta property="og:url" content="https://ayush-david.github.io/lab.html">
   <meta property="og:image" content="https://ayush-david.github.io/images/social/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ayush R David | Laboratory &amp; Experimental Infrastructure">
-  <meta name="twitter:description" content="SO-ARM101, ZED 2i, RealSense D415, YDLIDAR G2, and NVIDIA Jetson AGX Thor workbench.">
+  <meta name="twitter:title" content="Ayush R David | Engineering &amp; Technical Practice">
+  <meta name="twitter:description" content="Practical engineering across depth cameras, LiDAR, NVIDIA Jetson, JetBot, Duckietown, SO-ARM101, and physical fabrication.">
   <meta name="twitter:image" content="https://ayush-david.github.io/images/social/og-card.png">
   <meta name="theme-color" content="#fafafa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,14 +30,14 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Laboratory & Experimental Infrastructure — Ayush R David",
+    "name": "Engineering & Technical Practice — Ayush R David",
     "url": "https://ayush-david.github.io/lab.html",
     "author": { "@id": "https://ayush-david.github.io/#person" },
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ayush-david.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "Laboratory", "item": "https://ayush-david.github.io/lab.html" }
+        { "@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://ayush-david.github.io/lab.html" }
       ]
     }
   }
@@ -71,86 +71,115 @@
         </nav>
         <p class="section-eyebrow">Engineering &amp; Technical Practice · Hardware, Integration &amp; Fabrication</p>
         <h1>Engineering &amp; Technical Practice</h1>
-        <p class="case-lead">Hands-on systems integration, sensor calibration, edge-compute deployment, and physical prototyping across institutional facilities and workbench hardware.</p>
+        <p class="case-lead">Practical engineering experience beyond notebooks: operating and integrating depth sensors, 2D LiDAR, embedded GPU platforms, mobile and manipulation robots, and physical fabrication workflows across institutional facilities and workbench setups.</p>
       </div>
     </section>
 
     <section class="case-body">
       <div class="section-inner">
         <article class="case-section">
-          <h2>Hardware Inventory &amp; Integration Status</h2>
-          <p>Hardware accessed and operated on the workbench is listed below, distinguishing institutional/shared lab availability from integration and active testing status (shared institutional equipment is not claimed as personally owned).</p>
+          <h2>01 · Sensing &amp; Spatial Perception</h2>
+          <p>Hands-on integration, stream inspection, and coordinate-frame debugging across RGB-D, stereo, and planar laser sensors:</p>
+          <ul>
+            <li><strong>Intel RealSense D415:</strong> Operated RGB and aligned depth streams for tabletop geometry capture, depth inspection, and point-cloud workflows.</li>
+            <li><strong>Stereolabs ZED 2i:</strong> Integrated stereo depth, visual-inertial streams, and camera coordinate frames into ROS 2 TF trees and 3D perception pipelines.</li>
+            <li><strong>YDLIDAR G2 (360° 2D LiDAR):</strong> Configured ROS 2 laser scan acquisition, frame transforms, and planar scan inspection for spatial boundary verification.</li>
+          </ul>
+        </article>
+
+        <article class="case-section">
+          <h2>02 · Edge Computing &amp; GPU Platforms</h2>
+          <p>Practical deployment experience across constrained and high-throughput NVIDIA Jetson environments (presented as platform experience rather than comparative benchmarks):</p>
+          <ul>
+            <li><strong>NVIDIA Jetson Nano &amp; Jetson Orin Nano:</strong> Deployed real-time computer vision, DeepStream, ONNX Runtime, and edge VLM workloads under strict memory and thermal budgets.</li>
+            <li><strong>NVIDIA Jetson AGX &amp; Jetson AGX Thor:</strong> Worked with high-throughput embedded GPU compute for multi-camera RTSP ingestion, CUDA-accelerated inference, and multi-sensor robotics integration.</li>
+            <li><strong>Related Systems:</strong> <a href="projects/real-time-edge-vision.html">Real-Time Computer Vision &amp; Edge AI Case Study →</a></li>
+          </ul>
+        </article>
+
+        <article class="case-section">
+          <h2>03 · Robotics &amp; Mobile Platforms</h2>
+          <p>Experimentation and systems integration across mobile autonomous platforms and tabletop manipulation hardware:</p>
+          <ul>
+            <li><strong>JetBot &amp; Duckietown:</strong> Practical mobile robotics experimentation with onboard camera perception, embedded edge compute, and vision-based navigation behaviors.</li>
+            <li><strong>LeRobot SO-ARM101 Pro (6-DOF Leader/Follower):</strong> Ongoing experimental integration combining arm actuation interfaces, ROS 2 coordinate frames, and external depth/LiDAR sensing to investigate <em>"When Is a Future Physical?"</em>.</li>
+            <li><strong>Related Systems:</strong> <a href="projects/embodied-perception.html">Physical AI &amp; Embodied Perception Case Study →</a></li>
+          </ul>
+        </article>
+
+        <article class="case-section">
+          <h2>04 · Physical Prototyping &amp; Fabrication</h2>
+          <p>Fabrication workflows supporting sensor integration and hardware experimentation by turning loose components into repeatable, mechanically stable rigs:</p>
+          <ul>
+            <li><strong>3D Printing:</strong> Designing and printing custom camera brackets, stereo/depth sensor mounts, and mechanical adapters for robotic and tabletop setups.</li>
+            <li><strong>CO₂ Laser Cutting:</strong> Fabricating structural plates, sensor fixtures, and physical enclosures for iterative hardware prototyping and adjustment.</li>
+          </ul>
+        </article>
+
+        <article class="case-section">
+          <h2>Equipment Inventory &amp; Access Scope</h2>
+          <p>Equipment listed below reflects hardware operated and integrated across institutional facilities and workbench setups. Institutional and shared lab equipment is explicitly distinguished and is not claimed as personally owned.</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Hardware</th>
-                  <th>Role in Workbench</th>
-                  <th>Access / Scope</th>
-                  <th>Integration Status</th>
+                  <th>Category</th>
+                  <th>Equipment / Process</th>
+                  <th>Engineering Scope</th>
+                  <th>Access Context</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>LeRobot SO-ARM101</strong></td>
-                  <td>Leader/follower manipulation arm for physical grounding</td>
-                  <td>Workbench / Shared Lab</td>
-                  <td><span class="badge badge-amber">Currently Testing</span></td>
-                </tr>
-                <tr>
+                  <td>Stereo Vision</td>
                   <td><strong>Stereolabs ZED 2i</strong></td>
-                  <td>Stereo depth, visual-inertial odometry, 3D workspace perception</td>
-                  <td>Workbench / Operated</td>
-                  <td><span class="badge badge-green">Integrated</span></td>
+                  <td>Stereo depth, VIO, ROS 2 TF &amp; 3D perception</td>
+                  <td><span class="badge badge-green">Operated · Lab Resource</span></td>
                 </tr>
                 <tr>
+                  <td>Depth Sensing</td>
                   <td><strong>Intel RealSense D415</strong></td>
-                  <td>Short-range RGB-D tabletop depth &amp; object geometry</td>
-                  <td>Workbench / Operated</td>
-                  <td><span class="badge badge-green">Integrated</span></td>
+                  <td>RGB-D streams, tabletop depth &amp; point clouds</td>
+                  <td><span class="badge badge-green">Operated · Lab Resource</span></td>
                 </tr>
                 <tr>
+                  <td>2D LiDAR</td>
                   <td><strong>YDLIDAR G2</strong></td>
-                  <td>2D planar laser scanning for spatial boundary verification</td>
-                  <td>Workbench / Operated</td>
-                  <td><span class="badge badge-amber">Currently Testing</span></td>
+                  <td>ROS 2 laser scan acquisition &amp; frame checks</td>
+                  <td><span class="badge badge-amber">Testing · Lab Resource</span></td>
                 </tr>
                 <tr>
-                  <td><strong>NVIDIA Jetson AGX Thor</strong></td>
-                  <td>High-throughput edge inference &amp; multi-sensor compute</td>
-                  <td>Institutional Lab Resource</td>
-                  <td><span class="badge badge-green">Integrated</span></td>
+                  <td>Edge Compute</td>
+                  <td><strong>Jetson Nano / Orin Nano</strong></td>
+                  <td>Edge CV, DeepStream, ONNX &amp; VLM inference</td>
+                  <td><span class="badge badge-green">Integrated · Lab Resource</span></td>
                 </tr>
                 <tr>
-                  <td><strong>NVIDIA Jetson Orin Nano</strong></td>
-                  <td>Low-power edge vision &amp; VLM inference node</td>
-                  <td>Workbench / Operated</td>
-                  <td><span class="badge badge-green">Integrated</span></td>
+                  <td>Edge Compute</td>
+                  <td><strong>Jetson AGX / AGX Thor</strong></td>
+                  <td>Multi-stream inference &amp; high-throughput compute</td>
+                  <td><span class="badge badge-green">Integrated · Institutional Lab</span></td>
+                </tr>
+                <tr>
+                  <td>Mobile Robotics</td>
+                  <td><strong>JetBot &amp; Duckietown</strong></td>
+                  <td>Mobile vision, embedded AI &amp; navigation tests</td>
+                  <td><span class="badge badge-green">Operated · Institutional Lab</span></td>
+                </tr>
+                <tr>
+                  <td>Manipulation</td>
+                  <td><strong>LeRobot SO-ARM101 Pro</strong></td>
+                  <td>6-DOF leader/follower setup &amp; ROS 2 grounding</td>
+                  <td><span class="badge badge-amber">Testing · Shared Lab</span></td>
+                </tr>
+                <tr>
+                  <td>Fabrication</td>
+                  <td><strong>3D Printing &amp; CO₂ Laser Cutting</strong></td>
+                  <td>Camera mounts, brackets, fixtures &amp; enclosures</td>
+                  <td><span class="badge badge-green">Operated · Institutional Lab</span></td>
                 </tr>
               </tbody>
             </table>
-          </div>
-        </article>
-
-        <article class="case-section">
-          <h2>Physical Prototyping &amp; Fabrication</h2>
-          <p>Physical prototyping supports sensor integration and hardware testing by turning bench setups into repeatable, mechanically stable rigs:</p>
-          <ul>
-            <li><strong>3D Printing &amp; Custom Mounts:</strong> Designing and printing camera brackets, stereo/depth sensor fixtures, and mounting adapters for tabletop and robotic testbeds.</li>
-            <li><strong>CO₂ Laser Cutting &amp; Enclosures:</strong> Fabricating structural plates, sensor housings, and calibration fixtures for iterative hardware prototyping and adjustment.</li>
-          </ul>
-        </article>
-
-        <article class="case-section">
-          <h2>Active Investigation: "When Is a Future Physical?"</h2>
-          <p>Before trusting a learned predictor or world model in a physical loop, we need verifiable answers to three engineering questions:</p>
-          <ul>
-            <li><strong>Geometric Consistency:</strong> Do predicted future object poses and occupancy volumes agree with multi-view stereo/depth and LiDAR constraints?</li>
-            <li><strong>Uncertainty Quantification:</strong> Can the perception stack quantify calibrated epistemic/aleatoric uncertainty under occlusion or lighting shifts?</li>
-            <li><strong>Sensor Fallback:</strong> When predicted confidence drops below physical tolerance, how cleanly does the controller fall back to direct sensor observations?</li>
-          </ul>
-          <div class="link-row">
-            <a href="projects/embodied-perception.html">View Embodied Perception Case Study →</a>
           </div>
         </article>
       </div>
